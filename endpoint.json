@@ -1,7 +1,7 @@
 {
   "device": "Ma",
   "url": "https://issue-transition-filling-eight.trycloudflare.com",
-  "ts": 1796307550296,
+  "ts": 1796308047679,
   "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAUI4btQETPEc/P4WVGQyVjYuKKO+R3RHkeVZkDXUJPSM=\n-----END PUBLIC KEY-----\n",
-  "sig": "q9qcQKnnFpgyVaI4s5/axf3Kbdv0fteQ+LbML2xlVqmGSWDiFyplBhRIK99uMOVecN2HpN4P0PW1mFKv9ZLxBw=="
+  "sig": "j+8J/BPT4+P4ht9Bfg5kRg/lEXK2LqkHnjVNQ4IkFdHdmXe11MDLlW5vW6DISOPHRMnyb+w/AbYck+oweajSBw=="
 }
