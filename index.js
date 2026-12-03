@@ -2189,7 +2189,7 @@ function startQuickTunnel(ctx, runtime) {
         ctx.logger?.warn?.('dsh-pair-link: 地址发布失败：%s', runtime.publishError)
       })
     }
-    if (!settled && /failed to|unauthorized|error/i.test(text)) {
+    if (!settled && /failed|unauthorized|error|429|too many/i.test(text)) {
       runtime.tunnelError = text.trim().slice(0, 240)
     }
   }
@@ -2198,25 +2198,50 @@ function startQuickTunnel(ctx, runtime) {
   child.on('error', (err) => {
     runtime.tunnelState = 'error'
     runtime.tunnelError = String(err?.message ?? err)
+    scheduleTunnelRetry(ctx, runtime)
   })
   child.on('exit', (code) => {
     if (runtime.tunnel === child) runtime.tunnel = null
     if (runtime.tunnelState !== 'error') runtime.tunnelState = 'stopped'
     ctx.logger?.warn?.('dsh-pair-link: 专用隧道退出（code=%s）', code)
+    scheduleTunnelRetry(ctx, runtime)
   })
 
   runtime.tunnelTimer = setTimeout(() => {
     if (!settled && runtime.tunnelState === 'starting') {
       runtime.tunnelState = 'error'
       runtime.tunnelError = '45 秒内没有拿到公网地址（cloudflared 可能被墙或未安装）'
+      scheduleTunnelRetry(ctx, runtime)
     }
   }, 45_000)
+}
+
+/** 隧道失败后隔一会儿再试：Cloudflare 免费额度限流（429）通常几分钟就恢复。 */
+function scheduleTunnelRetry(ctx, runtime) {
+  if (runtime.stopped) return
+  if (runtime.publicUrl) return
+  if (runtime.tunnelRetryTimer) return
+  runtime.tunnelRetries = (runtime.tunnelRetries ?? 0) + 1
+  if (runtime.tunnelRetries > 20) return
+  const delay = 5 * 60 * 1000
+  ctx.logger?.info?.('dsh-pair-link: 隧道启动失败，%s 分钟后重试（第 %d 次）', Math.round(delay / 60000), runtime.tunnelRetries)
+  runtime.tunnelRetryTimer = setTimeout(() => {
+    runtime.tunnelRetryTimer = null
+    if (runtime.stopped || runtime.publicUrl) return
+    if (runtime.tunnelState === 'ready') return
+    startQuickTunnel(ctx, runtime)
+  }, delay)
+  runtime.tunnelRetryTimer.unref?.()
 }
 
 function stopTunnel(runtime) {
   if (runtime.tunnelTimer) {
     clearTimeout(runtime.tunnelTimer)
     runtime.tunnelTimer = null
+  }
+  if (runtime.tunnelRetryTimer) {
+    clearTimeout(runtime.tunnelRetryTimer)
+    runtime.tunnelRetryTimer = null
   }
   // 故意不杀 cloudflared：重载后新实例复用同一地址，避免手机端被甩掉。
   runtime.tunnel = null
