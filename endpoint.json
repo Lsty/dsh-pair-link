@@ -1,7 +1,7 @@
 {
   "device": "Ma",
   "url": "https://dsh-pair.lsty0313.workers.dev",
-  "ts": 1796306012535,
+  "ts": 1796306028423,
   "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAUI4btQETPEc/P4WVGQyVjYuKKO+R3RHkeVZkDXUJPSM=\n-----END PUBLIC KEY-----\n",
-  "sig": "eyRxDtBx4fHZHqqXQ8IZZs/iS/dgBY29ITZHnZPeYY5p4tLNQ9Ds34jeR+KP5yjc48CX3tQ+Aylz7IBaKcdlAg=="
+  "sig": "7rPVrLjKu1+lDVbm1bMIECRWcmH5LBjO5TZTOjNa5CRoP3pOdoKxR5Km1mA1Crpn5vK/FEg0AEu+mo8jKHbEDQ=="
 }
