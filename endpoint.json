@@ -1,8 +1,8 @@
 {
   "device": "Ma",
   "url": "https://loads-sox-refined-palmer.trycloudflare.com",
-  "ts": 1796342919155,
+  "ts": 1796342945873,
   "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAUI4btQETPEc/P4WVGQyVjYuKKO+R3RHkeVZkDXUJPSM=\n-----END PUBLIC KEY-----\n",
-  "sig": "eyKhLsSqbjUBeorRcxxdRqy+ArmUd0kv7wjTwx+wFSlW7aObW8rAvlOtocFjnMJqAWdt1zbBi8a9GIiMC22UBA==",
+  "sig": "OQckd2hdxGEeI5xu7KPC4MR01xewaoPsO4TL0D8ntmwwwQacMbDumGqkPiIbY/Hjv47Guk9s1zh4Fn+YvZwIDA==",
   "workerUrl": "https://dsh-pair.lsty0313.workers.dev"
 }
