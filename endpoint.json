@@ -1,8 +1,8 @@
 {
   "device": "Ma",
   "url": "https://discharge-song-scores-assess.trycloudflare.com",
-  "ts": 1797602596462,
+  "ts": 1797603258804,
   "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAUI4btQETPEc/P4WVGQyVjYuKKO+R3RHkeVZkDXUJPSM=\n-----END PUBLIC KEY-----\n",
-  "sig": "8bhyt5D/IzMpWeISgX4l5OBlz8ASJthVFsrl4c1KHgqn1SPKEJn+ykMjSaHAN16k18r6REKdYGnVmjdOyBtiCQ==",
+  "sig": "s8cLt1xafgotKU6uJV/M59g1uLeeshB9ZOIBQ83RC2aCjuc8c6fpR6N+mEibnU4TpefCnKj7i551ZM7svXG7Bw==",
   "workerUrl": "https://dsh-pair.lsty0313.workers.dev"
 }
